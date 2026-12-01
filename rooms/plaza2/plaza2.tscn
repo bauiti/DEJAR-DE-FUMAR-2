@@ -12,15 +12,16 @@
 [ext_resource type="Texture2D" uid="uid://c8x8jh2eac6iq" path="res://assets_making - pepo/plaza/plaza2/monumento_arbolito_png.png" id="8_825ar"]
 [ext_resource type="PackedScene" uid="uid://cupoboykyyfh5" path="res://personajes/pibes_plaza/pibes_plaza.scn" id="9_qhhn4"]
 [ext_resource type="PackedScene" uid="uid://ctxqyradopbnl" path="res://inventario/cigarro.tscn" id="10_8m10c"]
-[ext_resource type="Script" path="res://drop_fx.gd" id="11_drop"]
+[ext_resource type="Script" uid="uid://cnyqv4m0mualo" path="res://drop_fx.gd" id="11_drop"]
+[ext_resource type="Texture2D" uid="uid://caer5s724xacm" path="res://assets_making - pepo/cigarro_item.png" id="13_nnhkh"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_khhxn"]
 vertices = PackedVector2Array(1893.2188, 358.9375, 1909.7578, 1077.9688, 17.8125, 1073.0234, 4.1875, 348.04688)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(1903, 349, -6, 338, 8, 1083, 1920, 1088)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(1909, 333, -6, 338, -10, 1087, 1920, 1088)])
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1fef"]
-size = Vector2(120, 308)
+size = Vector2(146, 375)
 
 [node name="plaza2" type="Node2D" unique_id=401490144]
 script = ExtResource("1_hikss")
@@ -41,6 +42,7 @@ script = ExtResource("5_8m10c")
 scales = ExtResource("6_2rhlq")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="WalkableArea" unique_id=627154055]
+position = Vector2(10, 0)
 navigation_polygon = SubResource("NavigationPolygon_khhxn")
 
 [node name="RoomObjects" type="Node2D" parent="." unique_id=1942330507]
@@ -57,8 +59,8 @@ metadata/_custom_type_script = "uid://dshelmw7y44qg"
 [node name="Sprite2D" type="Sprite2D" parent="RoomObjects/ESCItem" unique_id=344950844]
 z_index = 700
 z_as_relative = false
-position = Vector2(962.00006, 541.75)
-scale = Vector2(0.478, 0.48111108)
+position = Vector2(961, 541.75)
+scale = Vector2(0.482, 0.482)
 texture = ExtResource("8_825ar")
 
 [node name="StartPos" type="Marker2D" parent="." unique_id=1168649436]
@@ -75,18 +77,21 @@ global_id = "salida_plaza1"
 metadata/_custom_type_script = "uid://btt4cprco53ec"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="salida_plaza1" unique_id=68678180]
-position = Vector2(1833, 575)
+position = Vector2(1846, 541.5)
 shape = SubResource("RectangleShape2D_s1fef")
 
 [node name="pibes_plaza" parent="." unique_id=2105559160 instance=ExtResource("9_qhhn4")]
-position = Vector2(368, 918)
+position = Vector2(426.99997, 918)
+scale = Vector2(1.225, 1.225)
 esc_script = "res://personajes/pibes_plaza/pibes_plaza.esc"
-default_action = "talk"
 tooltip_name = "Los pibes"
+default_action = "talk"
 
 [node name="cigarro" parent="." unique_id=1361711351 instance=ExtResource("10_8m10c")]
 position = Vector2(660, 975)
+inventory_texture = ExtResource("13_nnhkh")
+inventory_texture_hovered = ExtResource("13_nnhkh")
 
-[node name="DropFX" type="Node" parent="cigarro"]
+[node name="DropFX" type="Node" parent="cigarro" unique_id=880387410]
 script = ExtResource("11_drop")
 origen = Vector2(-370, -322)

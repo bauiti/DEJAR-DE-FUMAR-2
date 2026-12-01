@@ -40,6 +40,12 @@ Implement methods to react to inputs.
 const VERB_USE = "use"
 const VERB_WALK = "walk"
 
+# Estado del juego al abrir el menú (para volver a él al cerrarlo)
+var _estado_antes_de_pausa: int = 0
+
+# Pantalla de final de la demo (se crea la primera vez que se muestra)
+var _pantalla_final: CanvasLayer
+
 # Value to use for `device` argument to various `Input.get_joy` methods.
 const JOY_DEVICE = 0
 
@@ -69,9 +75,22 @@ var _current_mouse_pos: Vector2 = Vector2.ZERO
 
 
 func _ready():
+	_esquinas_rectas()
+	add_child(preload("res://addons/escoria-ui-simplemouse/flecha_salida.tscn").instantiate())
 	hide_ui()
 	$ui/tooltip.connect("tooltip_size_updated", Callable(self, "update_tooltip_following_mouse_position"))
 	escoria.inputs_manager.input_mode_changed.connect(_on_input_mode_changed)
+
+
+# Todos los cuadros de la interfaz son cuadrados: el tema por defecto de Godot les
+# redondea las esquinas a los botones, paneles y ventanas.
+func _esquinas_rectas() -> void:
+	var tema := ThemeDB.get_default_theme()
+	for tipo in tema.get_stylebox_type_list():
+		for nombre in tema.get_stylebox_list(tipo):
+			var cuadro := tema.get_stylebox(nombre, tipo)
+			if cuadro is StyleBoxFlat:
+				cuadro.set_corner_radius_all(0)
 
 
 func _enter_tree():
@@ -387,7 +406,7 @@ func show_ui():
 
 func hide_main_menu():
 	show_ui()
-	$dialog_layer.propagate_call("set_visible", [true], true)
+	$dialog_layer.visible = true
 	if escoria.current_state != escoria.GameState.LOADING:
 		escoria.current_state = escoria.GameState.DEFAULT
 	if get_node(main_menu).visible:
@@ -398,15 +417,19 @@ func show_main_menu():
 		return
 	escoria.current_state = escoria.GameState.PAUSED
 	hide_ui()
-	$dialog_layer.propagate_call("set_visible", [false], true)
+	$dialog_layer.visible = false
 	if not get_node(main_menu).visible:
 		get_node(main_menu).reset()
 		get_node(main_menu).show()
 
 func unpause_game():
 	show_ui()
-	$dialog_layer.propagate_call("set_visible", [true], true)
-	escoria.current_state = escoria.GameState.DEFAULT
+	$dialog_layer.visible = true
+	# Si se pausó en medio de una línea, se vuelve a la línea (no al juego libre)
+	if get_node(pause_menu).visible and _estado_antes_de_pausa == escoria.GameState.DIALOG:
+		escoria.current_state = escoria.GameState.DIALOG
+	else:
+		escoria.current_state = escoria.GameState.DEFAULT
 	if get_node(pause_menu).visible:
 		get_node(pause_menu).hide()
 		escoria.object_manager.get_object(ESCObjectManager.SPEECH).node.resume()
@@ -418,7 +441,8 @@ func pause_game():
 	if escoria.current_state == escoria.GameState.PAUSED:
 		return
 	hide_ui()
-	$dialog_layer.propagate_call("set_visible", [false], true)
+	$dialog_layer.visible = false
+	_estado_antes_de_pausa = escoria.current_state
 	escoria.current_state = escoria.GameState.PAUSED
 	if not get_node(pause_menu).visible:
 		get_node(main_menu).reset()
@@ -432,6 +456,33 @@ func pause_game():
 		# La sala queda visible (congelada) detrás del menú in-game, que entra
 		# deslizándose desde la derecha.
 		escoria.set_game_paused(true)
+
+
+# Final de la demo: el juego queda detenido detrás del banner (comando fin_demo).
+func mostrar_final() -> void:
+	if _pantalla_final == null:
+		_pantalla_final = load("res://ui/final/pantalla_final.tscn").instantiate()
+		_pantalla_final.volver_al_menu.connect(_on_final_volver_al_menu)
+		add_child(_pantalla_final)
+	hide_ui()
+	$dialog_layer.visible = false
+	$mouse_layer/verbs_menu.set_by_name(VERB_WALK)
+	escoria.current_state = escoria.GameState.PAUSED
+	escoria.set_game_paused(true)
+	_pantalla_final.mostrar()
+
+
+func _on_final_volver_al_menu() -> void:
+	escoria.set_game_paused(false)
+	for sonido in [
+		ESCObjectManager.MUSIC, ESCObjectManager.SOUND,
+		ESCObjectManager.AMBIENT, ESCObjectManager.SPEECH
+	]:
+		if escoria.object_manager.has(sonido):
+			escoria.object_manager.get_object(sonido).node.set_state("off")
+	# show_main_menu() no hace nada si el juego ya está en pausa
+	escoria.current_state = escoria.GameState.DEFAULT
+	show_main_menu()
 
 
 func apply_custom_settings(custom_settings: Dictionary):
@@ -491,8 +542,25 @@ func _on_room_ready():
 	# Sin esto Escoria nunca marcaba la sala como lista para input
 	# (y el tooltip no seguía al mouse).
 	super._on_room_ready()
+	_preparar_a_mike()
 	$mouse_layer/verbs_menu.set_by_name(VERB_WALK)
 	$mouse_layer/verbs_menu.action_manually_changed = false
+
+
+func _preparar_a_mike() -> void:
+	var mike = escoria.main.current_scene.player
+	if mike == null:
+		return
+
+	# No recibe el mouse: parado delante de una salida (o de un ítem) se quedaba con
+	# el click y decía "Nada fuera de lo común" en vez de entrar.
+	if escoria.object_manager.has(mike.global_id):
+		escoria.object_manager.get_object(mike.global_id).interactive = false
+
+	# En las salas sin ":setup" (plaza 1) entraba diminuto hasta que caminaba.
+	if mike._movable != null:
+		mike._movable.update_terrain()
+
 
 func _on_input_mode_changed(new_mode):
 	if new_mode == ESCInputsManager.INPUT_NONE:

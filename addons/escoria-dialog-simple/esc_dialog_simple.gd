@@ -2,17 +2,27 @@
 extends ESCDialogManager
 
 
+# Tipo de say() que abre directamente el cuadro grande de conversación (con los
+# avatares), para que una charla arranque hablando antes de mostrar opciones:
+#     say("mike", "¿Qué onda?", "clave_de_voz", "conversacion")
+const TIPO_CONVERSACION := "conversacion"
+
+# Tipo de say() que va siempre en un globo (el cuadro chico), aunque haya una
+# conversación abierta: la cierra.
+const TIPO_GLOBO := "globo"
+
 ## State machine that governs how the dialog manager behaves
 var state_machine = preload("res://addons/escoria-dialog-simple/esc_dialog_simple_state_machine.gd").new()
 
 # The currently running player
 var _type_player: Node = null
 
+# Duración en segundos del audio de la línea actual (0 si no tiene voz).
+# La calcula el estado "say" y la usan los cuadros para escribir al mismo ritmo.
+var duracion_voz: float = 0.0
 
-
-
-
-
+# Tipo de cuadro ("avatar" / "floating" / "conversacion") de la línea actual
+var _tipo_actual: String = ""
 
 var _preserved_type_player_type: String = ""
 
@@ -47,7 +57,6 @@ func _programar_cierre() -> void:
 
 
 func _cerrar_chooser() -> void:
-	print("CERRANDO chooser")
 	var nodo := _get_chooser_activo()
 	if is_instance_valid(_dialog_player) and _dialog_player.has_meta("chooser_activo"):
 		_dialog_player.remove_meta("chooser_activo")
@@ -68,7 +77,7 @@ func _ready() -> void:
 # - type: required type
 # **Returns** Whether the type is supported or not
 func has_type(type: String) -> bool:
-	return true if type in ["floating", "avatar"] else false
+	return true if type in ["floating", "avatar", TIPO_CONVERSACION, TIPO_GLOBO] else false
 
 
 # Check whether a specific chooser type is supported by the
@@ -101,7 +110,7 @@ func enable_preserve_dialog_box() -> void:
 func disable_preserve_dialog_box() -> void:
 	_should_preserve_dialog_box = false
 
-	if is_instance_valid(_dialog_player) and _dialog_player.get_children().has(_type_player):
+	if _cuadro_suelto_en_pantalla():
 		_dialog_player.remove_child(_type_player)
 		_preserved_type_player_type = ""
 
@@ -118,6 +127,11 @@ func disable_preserve_dialog_box() -> void:
 # - *key*: Translation key
 func say(dialog_player: Node, global_id: String, text: String, type: String, key: String):
 	_dialog_player = dialog_player
+	_tipo_actual = type
+
+	if type == TIPO_GLOBO:
+		_invalidar_cierre()
+		_cerrar_chooser()
 
 	_initialize_say_states(global_id, text, type, key)
 
@@ -126,13 +140,14 @@ func say(dialog_player: Node, global_id: String, text: String, type: String, key
 		# we want to remove the old one (if it exists) and then initialize and add the new dialog
 		# box type to the dialog player
 		if type != _preserved_type_player_type:
-			if is_instance_valid(_type_player) and _dialog_player.get_children().has(_type_player):
+			if _cuadro_suelto_en_pantalla():
 				_dialog_player.remove_child(_type_player)
 
 			_init_type_player(type)
 
 		_preserved_type_player_type = type
-	else:
+	elif not _get_chooser_activo() and type != TIPO_CONVERSACION:
+		# Con el cuadro de opciones abierto, la línea se dice ahí adentro.
 		_init_type_player(type)
 
 	state_machine._change_state("say")
@@ -141,21 +156,49 @@ func say(dialog_player: Node, global_id: String, text: String, type: String, key
 func do_say(global_id: String, text: String) -> void:
 	var chooser := _get_chooser_activo()
 
+	if not chooser and _tipo_actual == TIPO_CONVERSACION:
+		chooser = _crear_chooser()
+		chooser.abrir()
+
 	if chooser:
 		_invalidar_cierre()
 
 		if not chooser.say_finished.is_connected(_on_chooser_say_finished):
 			chooser.say_finished.connect(_on_chooser_say_finished)
 			chooser.say_visible.connect(_on_say_visible)
+			chooser.saltar_pedido.connect(saltar)
 
-		chooser.say(global_id, text)
+		chooser.say(global_id, text, duracion_voz)
 		return
 
-	# Comportamiento de siempre: la Window de avatar.gd
-	if not _dialog_player.get_children().has(_type_player):
+	if not is_instance_valid(_type_player) or _type_player.is_queued_for_deletion():
+		_init_type_player(_tipo_actual)
+
+	# Línea suelta (sin opciones en pantalla): el cuadro de avatar.gd
+	if not _cuadro_suelto_en_pantalla():
 		_dialog_player.add_child(_type_player)
 
-	_type_player.say(global_id, text)
+	if _type_player.has_signal("saltar_pedido"):
+		_type_player.say(global_id, text, duracion_voz)
+	else:
+		_type_player.say(global_id, text)
+
+
+# Saltea la línea que se está diciendo: corta texto y voz y pasa a la siguiente.
+func saltar() -> void:
+	var estados = state_machine.states_map
+	if state_machine.current_state in [
+		estados["say"], estados["say_fast"], estados["say_finish"], estados["visible"]
+	]:
+		state_machine._change_state("interrupt")
+
+
+# Si la posición (en pantalla) cae sobre el botón Saltar del cuadro visible.
+func click_en_saltar(pos: Vector2) -> bool:
+	var cuadro := _get_chooser_activo()
+	if not cuadro and _cuadro_suelto_en_pantalla():
+		cuadro = _type_player
+	return cuadro != null and cuadro.has_method("saltar_contiene") and cuadro.saltar_contiene(pos)
 
 
 func _init_type_player(type: String) -> void:
@@ -170,6 +213,8 @@ func _init_type_player(type: String) -> void:
 
 	_type_player.say_finished.connect(_on_say_finished)
 	_type_player.say_visible.connect(_on_say_visible)
+	if _type_player.has_signal("saltar_pedido"):
+		_type_player.saltar_pedido.connect(saltar)
 
 
 func _initialize_say_states(global_id: String, text: String, type: String, key: String) -> void:
@@ -181,8 +226,15 @@ func _initialize_say_states(global_id: String, text: String, type: String, key: 
 	state_machine.states_map["interrupt"].initialize(self)
 
 
+# El cuadro de líneas sueltas se libera al sacarlo de pantalla: hay que chequear
+# que siga existiendo antes de preguntar por él.
+func _cuadro_suelto_en_pantalla() -> bool:
+	return is_instance_valid(_dialog_player) and is_instance_valid(_type_player) \
+		and _type_player.get_parent() == _dialog_player
+
+
 func _on_say_finished():
-	if not _should_preserve_dialog_box and _dialog_player.get_children().has(_type_player):
+	if not _should_preserve_dialog_box and _cuadro_suelto_en_pantalla():
 		_dialog_player.remove_child(_type_player)
 
 	_is_saying = false
@@ -214,11 +266,7 @@ func do_choose(dialog_player: Node, dialog: ESCDialog, type: String = "simple"):
 
 	_chooser = _get_chooser_activo()  # reutiliza el de la vuelta anterior
 	if not _chooser:
-		_chooser = preload(\
-			"res://addons/escoria-dialog-simple/chooser/simple.tscn"\
-		).instantiate()
-		dialog_player.add_child(_chooser)
-		dialog_player.set_meta("chooser_activo", _chooser)
+		_chooser = _crear_chooser()
 
 	_chooser.set_dialog(dialog)
 	_chooser.show_chooser()
@@ -229,6 +277,16 @@ func do_choose(dialog_player: Node, dialog: ESCDialog, type: String = "simple"):
 	option_chosen.emit(option)
 
 
+
+
+# Cuadro grande de conversación, compartido por los dos managers (say y choose)
+func _crear_chooser() -> Node:
+	var nodo = preload(\
+		"res://addons/escoria-dialog-simple/chooser/simple.tscn"\
+	).instantiate()
+	_dialog_player.add_child(nodo)
+	_dialog_player.set_meta("chooser_activo", nodo)
+	return nodo
 
 
 # Trigger running the dialogue faster
@@ -255,15 +313,23 @@ func finish():
 
 # The say command has been interrupted, cancel the dialog display
 func interrupt():
+	var chooser := _get_chooser_activo()
+	if chooser and chooser.esta_hablando():
+		(
+			escoria.object_manager.get_object(escoria.object_manager.SPEECH).node\
+			 as ESCSpeechPlayer
+		).set_state("off")
+		chooser.cortar()
+		return
+
 	# _type_player puede estar liberado (después de un diálogo) al cambiar de sala.
-	if is_instance_valid(_dialog_player) and is_instance_valid(_type_player) \
-			and _dialog_player.get_children().has(_type_player):
+	if _cuadro_suelto_en_pantalla():
 		(
 			escoria.object_manager.get_object(escoria.object_manager.SPEECH).node\
 			 as ESCSpeechPlayer
 		).set_state("off")
 
-		if not _should_preserve_dialog_box and _dialog_player.get_children().has(_type_player):
+		if not _should_preserve_dialog_box and _cuadro_suelto_en_pantalla():
 			_dialog_player.remove_child(_type_player)
 
 		say_finished.emit()

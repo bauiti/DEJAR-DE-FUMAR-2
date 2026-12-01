@@ -37,7 +37,13 @@ func initialize(dialog_manager: ESCDialogManager, character: String, text: Strin
 
 
 func handle_input(_event):
-	if _event is InputEventMouseButton and _event.pressed:
+	# Solo click izquierdo: la rueda del mouse también llega como "botón".
+	if _event is InputEventMouseButton and _event.pressed \
+			and _event.button_index == MOUSE_BUTTON_LEFT:
+		# El click en el botón Saltar lo atiende el botón.
+		if _dialog_manager != null and _dialog_manager.click_en_saltar(_event.position):
+			return
+
 		if escoria.inputs_manager.input_mode != \
 			escoria.inputs_manager.INPUT_NONE and \
 			_dialog_manager != null:
@@ -73,6 +79,14 @@ func enter():
 	if not _dialog_manager.say_visible.is_connected(_on_say_visible):
 		_dialog_manager.say_visible.connect(_on_say_visible)
 
+	# Corta lo que haya quedado sonando de la línea anterior
+	var _speech := (
+		escoria.object_manager.get_object(escoria.object_manager.SPEECH).node
+			as ESCSpeechPlayer
+	)
+	_speech.set_state("off")
+	_dialog_manager.duracion_voz = 0.0
+
 	if _key and not _key.is_empty():
 		var _speech_resource = _get_voice_file(_key)
 
@@ -86,6 +100,10 @@ func enter():
 				escoria.object_manager.get_object(escoria.object_manager.SPEECH).node\
 				 as ESCSpeechPlayer
 			).set_state(_speech_resource)
+
+			# El texto se escribe en lo que dura este audio
+			if _speech.stream.playing and _speech.stream.stream:
+				_dialog_manager.duracion_voz = _speech.stream.stream.get_length()
 
 			if _stop_talking_animation_on_option == SimpleDialogSettings.STOP_TALKING_ANIMATION_ON_END_OF_AUDIO:
 				if not (
@@ -114,6 +132,9 @@ func enter():
 
 
 func exit() -> void:
+	if _dialog_manager.say_visible.is_connected(_on_say_visible):
+		_dialog_manager.say_visible.disconnect(_on_say_visible)
+
 	if not _say_started:
 		_dialog_manager.do_say(_character, _text)
 		_say_started = true

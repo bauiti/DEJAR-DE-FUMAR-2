@@ -24,6 +24,11 @@ func enter():
 		escoria.logger.error(self, "Illegal state.")
 
 
+func exit():
+	if _dialog_manager != null and _dialog_manager.say_visible.is_connected(_on_say_visible):
+		_dialog_manager.say_visible.disconnect(_on_say_visible)
+
+
 func _on_say_visible() -> void:
 	escoria.logger.trace(self, "Dialog State Machine: 'say_finish' -> 'visible'")
 	finished.emit("visible")

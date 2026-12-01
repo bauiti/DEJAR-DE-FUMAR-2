@@ -3,3 +3,7 @@
 
 :look
 	custom("chica_bar", "LookFX", "play_look")
+
+# Al darle el cigarrillo termina la demo: pantalla de final y vuelta al menú.
+:use cigarro
+	fin_demo()

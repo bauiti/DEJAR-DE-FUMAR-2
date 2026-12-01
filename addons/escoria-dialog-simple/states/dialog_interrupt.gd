@@ -19,6 +19,11 @@ func enter():
 		_dialog_manager.interrupt()
 
 
+func exit():
+	if _dialog_manager != null and _dialog_manager.say_finished.is_connected(_on_say_finished):
+		_dialog_manager.say_finished.disconnect(_on_say_finished)
+
+
 func _on_say_finished() -> void:
 	escoria.logger.trace(self, "Dialog State Machine: 'interrupt' -> 'finish'")
 	finished.emit("finish")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4i2bbkdkpi83"]
 
 [ext_resource type="Script" uid="uid://c7fcpp72w3dnj" path="res://addons/escoria-core/game/core-scripts/esc_room.gd" id="1_2im05"]
-[ext_resource type="Texture2D" uid="uid://44bxdtsjf645" path="res://assets_making - pepo/bar/bar_fondo.png" id="2_gkaow"]
+[ext_resource type="Texture2D" uid="uid://g0ysip3cvnrb" path="res://assets_making - pepo/bar/bar_fondo.png" id="2_gkaow"]
 [ext_resource type="PackedScene" uid="uid://bmnjah5pcyoba" path="res://personajes/mike/mike.scn" id="2_kswm0"]
 [ext_resource type="Script" uid="uid://fnwnfflaoeqp" path="res://addons/escoria-core/game/core-scripts/esc_background.gd" id="3_kswm0"]
 [ext_resource type="Script" uid="uid://5pbcieq7gpdo" path="res://addons/escoria-core/game/core-scripts/esc_terrain.gd" id="4_tig2n"]
@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://dshelmw7y44qg" path="res://addons/escoria-core/game/core-scripts/esc_item.gd" id="11_00xga"]
 [ext_resource type="Texture2D" uid="uid://p7ae1tbx77gv" path="res://assets_making - pepo/bar/bar_capa2.png" id="12_mp54v"]
 [ext_resource type="PackedScene" uid="uid://l4jsplei86yv" path="res://personajes/chica_bar/viejo_bar.scn" id="13_00xga"]
-[ext_resource type="Script" path="res://drop_fx.gd" id="14_drop"]
+[ext_resource type="Script" uid="uid://cnyqv4m0mualo" path="res://drop_fx.gd" id="14_drop"]
 [ext_resource type="Script" uid="uid://chu4bvqgwxuts" path="res://addons/escoria-core/game/core-scripts/esc_interaction_location.gd" id="15_inter"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_2im05"]
@@ -56,19 +56,20 @@ metadata/_custom_type_script = "uid://beh3ds4eapldu"
 
 [node name="bartender_bar" parent="." unique_id=1869040890 instance=ExtResource("7_kswm0")]
 position = Vector2(1275, 610)
-default_action = "talk"
 tooltip_name = "Bartender"
+default_action = "talk"
 
-[node name="ESCInteractionLocation" type="Marker2D" parent="bartender_bar"]
+[node name="ESCInteractionLocation" type="Marker2D" parent="bartender_bar" unique_id=1144348963]
 position = Vector2(25, 150)
 script = ExtResource("15_inter")
 
 [node name="chica_bar" parent="." unique_id=734822713 instance=ExtResource("8_tig2n")]
 position = Vector2(1694, 827)
-default_action = "talk"
+rotation = 0.0005912075
 tooltip_name = "Chica"
+default_action = "talk"
 
-[node name="ESCInteractionLocation" type="Marker2D" parent="chica_bar"]
+[node name="ESCInteractionLocation" type="Marker2D" parent="chica_bar" unique_id=853744565]
 position = Vector2(-94, 73)
 script = ExtResource("15_inter")
 
@@ -92,7 +93,7 @@ metadata/_custom_type_script = "uid://beh3ds4eapldu"
 [node name="juego" parent="." unique_id=1286918126 instance=ExtResource("10_nqgdv")]
 position = Vector2(700, 950)
 
-[node name="DropFX" type="Node" parent="juego"]
+[node name="DropFX" type="Node" parent="juego" unique_id=240083568]
 script = ExtResource("14_drop")
 origen = Vector2(-30, -360)
 
@@ -108,11 +109,11 @@ metadata/_custom_type_script = "uid://dshelmw7y44qg"
 [node name="Sprite2D" type="Sprite2D" parent="ESCItem" unique_id=1210063163]
 z_index = 500
 z_as_relative = false
-position = Vector2(957, 538)
+position = Vector2(962, 538)
 scale = Vector2(0.48150003, 0.47644445)
 texture = ExtResource("12_mp54v")
 
 [node name="viejo_bar" parent="." unique_id=1241285045 instance=ExtResource("13_00xga")]
 position = Vector2(454, 846)
-default_action = "talk"
 tooltip_name = "Viejo"
+default_action = "talk"

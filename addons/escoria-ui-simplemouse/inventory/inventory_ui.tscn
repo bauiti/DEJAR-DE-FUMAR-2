@@ -81,4 +81,8 @@ mouse_filter = 2
 [node name="desborde" type="Control" parent="panel/slot_manager"]
 visible = false
 layout_mode = 0
+offset_left = -6000.0
+offset_top = -6000.0
+offset_right = -6000.0
+offset_bottom = -6000.0
 mouse_filter = 2

@@ -12,8 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://bhwq2t5jtscjh" path="res://personajes/papa_casa/papa_casa.scn" id="8_d21xg"]
 [ext_resource type="PackedScene" uid="uid://cxmvtq4s6l1yg" path="res://inventario/consola.tscn" id="10_mnafp"]
 [ext_resource type="PackedScene" uid="uid://01rfgkyiu6fd" path="res://inventario/blister.tscn" id="12_v23lt"]
-[ext_resource type="Script" path="res://drop_fx.gd" id="13_drop"]
-[ext_resource type="Script" path="res://papa_dormir.gd" id="14_dormir"]
+[ext_resource type="Script" uid="uid://cnyqv4m0mualo" path="res://drop_fx.gd" id="13_drop"]
+[ext_resource type="Script" uid="uid://cb1ih00buyy4j" path="res://papa_dormir.gd" id="14_dormir"]
 [ext_resource type="Texture2D" uid="uid://bmfxlhtd5d863" path="res://assets_making - pepo/casa/padre/padre dormido.png" id="15_dormido"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_khhxn"]
@@ -78,10 +78,12 @@ metadata/_custom_type_script = "uid://beh3ds4eapldu"
 [node name="papa_casa" parent="." unique_id=1684531789 instance=ExtResource("8_d21xg")]
 position = Vector2(255, 480)
 scale = Vector2(1.0025761, 1.0025761)
-default_action = "talk"
 tooltip_name = "Papá"
+default_action = "talk"
+inventory_texture = ExtResource("15_dormido")
+inventory_texture_hovered = ExtResource("15_dormido")
 
-[node name="Dormido" type="Sprite2D" parent="papa_casa"]
+[node name="Dormido" type="Sprite2D" parent="papa_casa" unique_id=817141867]
 visible = false
 texture = ExtResource("15_dormido")
 script = ExtResource("14_dormir")
@@ -91,13 +93,10 @@ position = Vector2(973, 832)
 
 [node name="blister" parent="." unique_id=365054733 instance=ExtResource("12_v23lt")]
 position = Vector2(1336, 890)
-global_id = "blister"
-esc_script = "res://inventario/blister.esc"
 
 [node name="prote" parent="." unique_id=982611635 instance=ExtResource("5_adfjn")]
 position = Vector2(330, 960)
-esc_script = "res://inventario/prote.esc"
 
-[node name="DropFX" type="Node" parent="prote"]
+[node name="DropFX" type="Node" parent="prote" unique_id=1200019489]
 script = ExtResource("13_drop")
 origen = Vector2(-60, -470)
