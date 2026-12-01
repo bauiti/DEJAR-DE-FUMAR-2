@@ -8,6 +8,9 @@
 	global blister_agarrado = false
 	global papa_dormido = false
 	global consola_agarrada = false
+	
+	play_snd("res://audio/ronnie.mp3", "_music")
+	play_snd("res://audio/casa1Ambience.mp3", "_ambient")
 
 	# La proteína recién aparece en el piso después de hablar con el papá
 	if papa_hablado and not prote_agarrada:

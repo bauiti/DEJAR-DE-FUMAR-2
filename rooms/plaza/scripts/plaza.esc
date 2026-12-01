@@ -1,1 +1,7 @@
 # Room script: plaza 1
+
+:setup
+	play_snd("res://audio/senseiPlaza1.mp3", "_music")
+	play_snd("res://audio/plaza1Ambience.mp3", "_ambient")
+	if ESC_LAST_SCENE == "plaza2":
+		teleport($mike, $salida_plaza2)

@@ -30,9 +30,9 @@ player_scene = ExtResource("2_mr6rl")
 
 [node name="escbackground" type="TextureRect" parent="." unique_id=373755693]
 offset_left = 3.0
-offset_top = 8.0
+offset_top = -7.0
 offset_right = 1925.0
-offset_bottom = 1080.0
+offset_bottom = 1065.0
 mouse_filter = 2
 texture = ExtResource("3_e52lf")
 expand_mode = 1
@@ -59,6 +59,11 @@ metadata/_custom_type_script = "uid://btt4cprco53ec"
 position = Vector2(287, 775)
 shape = SubResource("CircleShape2D_c3h74")
 
+[node name="ESCInteractionLocation" type="Marker2D" parent="RoomObjects/salida_lobby" unique_id=66508006]
+position = Vector2(308, 935)
+script = ExtResource("8_e52lf")
+metadata/_custom_type_script = "uid://chu4bvqgwxuts"
+
 [node name="buzon" type="Area2D" parent="RoomObjects" unique_id=239891416]
 process_mode = 1
 position = Vector2(730, 839)
@@ -80,6 +85,11 @@ target_scene = "uid://dke4mjnss2pjt"
 exit_direction = "escuela_2"
 global_id = "salida_escuela2"
 metadata/_custom_type_script = "uid://btt4cprco53ec"
+
+[node name="ESCInteractionLocation" type="Marker2D" parent="RoomObjects/salida_escuela_2" unique_id=1258463692]
+position = Vector2(1749, 501)
+script = ExtResource("8_e52lf")
+metadata/_custom_type_script = "uid://chu4bvqgwxuts"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomObjects/salida_escuela_2" unique_id=456043802]
 position = Vector2(1767, 381)

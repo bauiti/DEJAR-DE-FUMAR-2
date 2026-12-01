@@ -4,12 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bmnjah5pcyoba" path="res://personajes/mike/mike.scn" id="2_vgyeo"]
 [ext_resource type="Texture2D" uid="uid://b05aeeusol82f" path="res://assets/backgrounds/menufondollargo_final2.png" id="3_vwlt2"]
 [ext_resource type="Script" uid="uid://fnwnfflaoeqp" path="res://addons/escoria-core/game/core-scripts/esc_background.gd" id="4_5hkkq"]
-[ext_resource type="Script" path="res://rooms/prueba/scripts/terreno_calle.gd" id="5_emi52"]
+[ext_resource type="Script" uid="uid://cqi28guocgpvx" path="res://rooms/prueba/scripts/terreno_calle.gd" id="5_emi52"]
 [ext_resource type="Script" uid="uid://beh3ds4eapldu" path="res://addons/escoria-core/game/core-scripts/esc_location.gd" id="6_tsac6"]
-[ext_resource type="Script" uid="uid://dshelmw7y44qg" path="res://addons/escoria-core/game/core-scripts/esc_item.gd" id="7_vgyeo"]
-[ext_resource type="Texture2D" uid="uid://rv5k1dgt67bp" path="res://inventario/png-transparent-smoking-cigarette-thumbnail.png" id="8_gwa41"]
 [ext_resource type="Script" uid="uid://chu4bvqgwxuts" path="res://addons/escoria-core/game/core-scripts/esc_interaction_location.gd" id="9_5hkkq"]
-[ext_resource type="Texture2D" uid="uid://dv5bltm036cd8" path="res://assets/puchoasset.png" id="9_tsac6"]
 [ext_resource type="Script" uid="uid://btt4cprco53ec" path="res://addons/escoria-core/game/core-scripts/esc_exit.gd" id="10_emi52"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_s1fef"]
@@ -19,9 +16,6 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(15, 927, 18, 802, 277, 
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1fef"]
 size = Vector2(216, 128.3125)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wb4oo"]
-size = Vector2(194.45541, 164.85077)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsuaf"]
 size = Vector2(147, 116)
@@ -41,10 +35,10 @@ editor_debug_mode = 1
 
 [node name="escbackground" type="TextureRect" parent="." unique_id=211131052]
 custom_maximum_size = Vector2(4000, 4000)
-offset_left = -12.0
-offset_top = 8.314429e-05
-offset_right = 3988.0
-offset_bottom = 1066.0
+offset_left = 2.0
+offset_top = -23.0
+offset_right = 4002.0
+offset_bottom = 1094.0
 mouse_filter = 2
 mouse_behavior_recursive = 1
 mouse_force_pass_scroll_events = false
@@ -59,7 +53,7 @@ scale_min = 0.35
 lightmap_modulate = Color(0.029506557, 0.029506557, 0.029506557, 1)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="WalkableArea" unique_id=739325929]
-position = Vector2(-12, -56)
+position = Vector2(11, -28)
 navigation_polygon = SubResource("NavigationPolygon_s1fef")
 
 [node name="RoomItems" type="Node2D" parent="." unique_id=2055167347]
@@ -73,7 +67,7 @@ global_id = "salida_escuelaP"
 tooltip_name = "Escuela"
 metadata/_custom_type_script = "uid://btt4cprco53ec"
 
-[node name="ESCInteractionLocation" type="Marker2D" parent="RoomItems/salida_escuela"]
+[node name="ESCInteractionLocation" type="Marker2D" parent="RoomItems/salida_escuela" unique_id=46432742]
 position = Vector2(1335, 533)
 script = ExtResource("9_5hkkq")
 metadata/_custom_type_script = "uid://chu4bvqgwxuts"
@@ -81,36 +75,6 @@ metadata/_custom_type_script = "uid://chu4bvqgwxuts"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomItems/salida_escuela" unique_id=718170100]
 position = Vector2(1405, 504.15625)
 shape = SubResource("RectangleShape2D_s1fef")
-
-[node name="cigarro1" type="Area2D" parent="RoomItems" unique_id=1292824781]
-process_mode = 1
-visible = false
-script = ExtResource("7_vgyeo")
-global_id = "cigarro1"
-esc_script = "res://rooms/prueba/cigarro1.esc"
-tooltip_name = "Cigarro"
-actions_requiring_target_object = PackedStringArray()
-hover_modulate = Color(0.997479, 0.82648957, 0.8565727, 1)
-inventory_texture = ExtResource("8_gwa41")
-inventory_texture_hovered = ExtResource("8_gwa41")
-metadata/_custom_type_script = "uid://dshelmw7y44qg"
-
-[node name="Sprite2D" type="Sprite2D" parent="RoomItems/cigarro1" unique_id=1452536942]
-position = Vector2(1706.125, 782.9492)
-scale = Vector2(0.17145823, 0.16175139)
-texture = ExtResource("9_tsac6")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomItems/cigarro1" unique_id=1263398527]
-modulate = Color(0, 1, 1, 1)
-position = Vector2(1718, 788.00006)
-rotation = 0.06981314
-shape = SubResource("RectangleShape2D_wb4oo")
-
-[node name="ESCInteractionLocation" type="Marker2D" parent="RoomItems/cigarro1" unique_id=1531221660]
-position = Vector2(1829, 863)
-gizmo_extents = 0.0
-script = ExtResource("9_5hkkq")
-metadata/_custom_type_script = "uid://chu4bvqgwxuts"
 
 [node name="salida_casa" type="Area2D" parent="RoomItems" unique_id=2101639216]
 position = Vector2(2456, 586)
@@ -120,7 +84,7 @@ exit_direction = "Casa"
 global_id = "salida_casaP"
 metadata/_custom_type_script = "uid://btt4cprco53ec"
 
-[node name="ESCInteractionLocation" type="Marker2D" parent="RoomItems/salida_casa"]
+[node name="ESCInteractionLocation" type="Marker2D" parent="RoomItems/salida_casa" unique_id=59066104]
 position = Vector2(49, -8)
 script = ExtResource("9_5hkkq")
 metadata/_custom_type_script = "uid://chu4bvqgwxuts"
@@ -137,7 +101,7 @@ exit_direction = "Bar"
 global_id = "salida_barP"
 metadata/_custom_type_script = "uid://btt4cprco53ec"
 
-[node name="ESCInteractionLocation" type="Marker2D" parent="RoomItems/salida_bar"]
+[node name="ESCInteractionLocation" type="Marker2D" parent="RoomItems/salida_bar" unique_id=99341378]
 position = Vector2(-19, 50)
 script = ExtResource("9_5hkkq")
 metadata/_custom_type_script = "uid://chu4bvqgwxuts"
@@ -159,7 +123,7 @@ exit_direction = "plaza"
 global_id = "salida_lobbyP"
 metadata/_custom_type_script = "uid://btt4cprco53ec"
 
-[node name="ESCInteractionLocation" type="Marker2D" parent="RoomItems/salida_plaza"]
+[node name="ESCInteractionLocation" type="Marker2D" parent="RoomItems/salida_plaza" unique_id=861977803]
 position = Vector2(880, 520)
 script = ExtResource("9_5hkkq")
 metadata/_custom_type_script = "uid://chu4bvqgwxuts"

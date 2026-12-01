@@ -3,7 +3,7 @@
 # (a cambio del Vape 3000).
 
 :setup
-	play_snd("res://audio/sensei.wav", "_music")
+	play_snd("res://audio/sensei.mp3", "_music")
 
 	global cigarro_dropeado = false
 	global cigarro_agarrado = false

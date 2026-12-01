@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dshelmw7y44qg" path="res://addons/escoria-core/game/core-scripts/esc_item.gd" id="1_item"]
 [ext_resource type="Texture2D" uid="uid://bi2w3sqfjq33w" path="res://assets_making - pepo/vape3000_item.png" id="2_tex"]
-[ext_resource type="Texture2D" uid="uid://dlpdr6pltg03s" path="res://assets_making - pepo/objetos/vape3000_2.png" id="4_inv"]
 [ext_resource type="Script" uid="uid://chu4bvqgwxuts" path="res://addons/escoria-core/game/core-scripts/esc_interaction_location.gd" id="3_inter"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_col"]
@@ -18,8 +17,8 @@ default_action = "pickup"
 actions_requiring_target_object = PackedStringArray("use")
 default_action_inventory = "use"
 use_from_inventory_only = true
-inventory_texture = ExtResource("4_inv")
-inventory_texture_hovered = ExtResource("4_inv")
+inventory_texture = ExtResource("2_tex")
+inventory_texture_hovered = ExtResource("2_tex")
 metadata/_custom_type_script = "uid://dshelmw7y44qg"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2073232815]

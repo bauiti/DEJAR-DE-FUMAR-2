@@ -1,6 +1,3 @@
-# Room script: escuela2 (sala de profesores)
-# El Vape 3000 flota dentro de la esfera hasta que el profe recibe la consola
-# con el videojuego ("gaming"); ahí cae al piso y se puede agarrar.
 
 :setup
 	play_snd("res://audio/escuela.wav", "_music")

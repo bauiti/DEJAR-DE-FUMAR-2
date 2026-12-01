@@ -2,6 +2,7 @@
 # El videojuego aparece en el piso recién cuando el viejo recibe la pistola.
 
 :setup
+	play_snd("res://audio/EN_MI_VIDA.MP3", "_music")
 	global pistola_entregada = false
 	global juego_agarrado = false
 	if pistola_entregada and not juego_agarrado:

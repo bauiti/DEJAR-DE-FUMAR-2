@@ -7,27 +7,27 @@
 	global mike_festejo = false
 	stop_snd()
 	# "conversacion": la charla arranca directo en el cuadro grande
-	say("mike", "¿Qué onda los pibes?", "pregunta_1.0", "conversacion")
-	say("pibes_plaza", "No podemos parar de Ranchar. Descubrimos que es el secreto de la vida eterna.", "respuesta_1.0", "conversacion")
+	say("mike", "¿Qué onda los pibes?", "MLP_RESPUESTA1.0", "conversacion")
+	say("pibes_plaza", "No podemos parar de Ranchar. Descubrimos que es el secreto de la vida eterna.", "LP_RESPUESTA1.0", "conversacion")
 
 	?!
 		- "> ¿Cómo es eso?"
-			say("mike", "¿Cómo es eso?", "pregunta_1.1")
-			say("pibes_plaza", "Así es. Con Los Pibes creemos que si no rancharamos, cada uno de nosotros moriria pronto.", "respuesta_1.1")
+			say("mike", "¿Cómo es eso?", "MLP_RESPUESTA1.1")
+			say("pibes_plaza", "Así es. Con Los Pibes creemos que si no rancharamos, cada uno de nosotros moriria pronto.", "LP_RESPUESTA1.1")
 
 			?!
 				- "> Interesante. ¿Cómo llegaron a esa conclusión?"
-					say("mike", "Interesante. ¿Cómo llegaron a esa conclusión?", "pregunta_1.2")
-					say("pibes_plaza", "Porque el mundo esta enfermo. Enfermo y desesperado. Intentan curarse. Lo intentan con fármacos, enviciandose aún más, queriendo detener solos a la muerte. Nosotros, en cambio, nos drogamos en serio, nos drogamos como locos. Por eso no nos podemos separar: No tendriamos lugar.", "respuesta_1.2")
+					say("mike", "Interesante. ¿Cómo llegaron a esa conclusión?", "MLP_RESPUESTAYCOMO")
+					say("pibes_plaza", "Porque el mundo esta enfermo. Enfermo y desesperado. Intentan curarse. Lo intentan con fármacos, enviciandose aún más, queriendo detener solos a la muerte. Nosotros, en cambio, nos drogamos en serio, nos drogamos como locos. Por eso no nos podemos separar: No tendriamos lugar.", "LP_RESPUESTA1.2")
 
 					?!
 						- "> ¿Que pasaria si se separasen?"
-							say("mike", "¿Que pasaria si se separasen?", "pregunta_1.3")
-							say("pibes_plaza", "Hubo una vez una niña... Ella empezó a fumar. A fumar sola. Este pueblo inmundo la excluyó. Cuando empezó a circular la noticia de que la niña había desaparecido por Abstinencia crónica, la trataron de Loca... Cuando murió, nadie se hizo cargo de quién le había dado su primer cigarrillo. Pero aún así, fue más fácil culpar al tabaquismo, culpar a la enfermedad. Nosotros no somos menos culpables, pero tampoco jueces... Eso nos condena a unirnos.", "respuesta_1.3")
+							say("mike", "¿Que pasaria si se separasen?", "MLP_RESPUESTA1.2")
+							say("pibes_plaza", "Hubo una vez una niña... Ella empezó a fumar. A fumar sola. Este pueblo inmundo la excluyó. Cuando empezó a circular la noticia de que la niña había desaparecido por Abstinencia crónica, la trataron de Loca... Cuando murió, nadie se hizo cargo de quién le había dado su primer cigarrillo. Pero aún así, fue más fácil culpar al tabaquismo, culpar a la enfermedad. Nosotros no somos menos culpables, pero tampoco jueces... Eso nos condena a unirnos.", "LP_RESPUESTA1.3")
 
 							?!
 								- "> ¿No tendrán un cigarro por ahí?"
-									say("mike", "¿No tendrán un cigarro por ahí?", "pregunta_2.0")
+									say("mike", "¿No tendrán un cigarro por ahí?", "MLP_RESPUESTA1.3")
 									if cigarro_dropeado:
 										say("pibes_plaza", "Ya te dimos uno. No seas angurriento.")
 									elif "vape3000" in inventory:
@@ -41,34 +41,41 @@
 									else:
 										say("pibes_plaza", "No tenés nada, pedazo de rasca. Volá de acá.")
 									done
+									play_snd("res://audio/sensei.mp3", "_music")
 
 								- "> irse"
 									say("mike", "Nos re vimo", "salida_todo")
 									done
+									play_snd("res://audio/sensei.mp3", "_music")
 						- "> irse"
 							say("mike", "Nos re vimo", "salida_todo")
 							done
+							play_snd("res://audio/sensei.mp3", "_music")
 				- "> irse"
 					say("mike", "Nos re vimo", "salida_todo")
 					done
+					play_snd("res://audio/sensei.mp3", "_music")
+					
 
 		- "> irse"
 			say("mike", "Nos re vimo", "salida_todo")
+			play_snd("res://audio/sensei.mp3", "_music")
 			done
+			play_snd("res://audio/sensei.mp3", "_music")
 
 	# Con el pucho en el piso Mike festeja, una sola vez y en un globo aparte
 	if cigarro_dropeado and not mike_festejo:
 		mike_festejo = true
-		say("mike", "Perfecto! Ahora si podré hablar con el amor de mi vida...", "", "globo")
+		say("mike", "Porfin voy a tener una excusa para hablarle", "", "globo")
 
 :use vape3000
 	global cigarro_dropeado = false
 	global mike_festejo = false
-	say("mike", "Les cambio este Vape 3000 por un pucho.")
+	say("mike", "Les cambio este artilugio de vaporizacion por un pucho.")
 	inventory_remove("vape3000")
 	cigarro_dropeado = true
 	set_active("cigarro", true)
 	custom("cigarro", "DropFX", "dropear")
 	say("pibes_plaza", "...Trato hecho. Ahí lo tenés, levantalo del piso.")
 	mike_festejo = true
-	say("mike", "Perfecto! Ahora si podré hablar con el amor de mi vida...", "", "globo")
+	say("mike", "Porfin voy a tener una excusa para hablarle", "", "globo")

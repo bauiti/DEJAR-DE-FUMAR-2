@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ikhfurr8jtvr"
+path="res://.godot/imported/MLP_RESPUESTA1.0.mp3-10d8f6d9e87761828916e2e834b85004.mp3str"
+
+[deps]
+
+source_file="res://assets_making - pepo/plaza/dialogos/MLP_RESPUESTA1.0.mp3"
+dest_files=["res://.godot/imported/MLP_RESPUESTA1.0.mp3-10d8f6d9e87761828916e2e834b85004.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dshelmw7y44qg" path="res://addons/escoria-core/game/core-scripts/esc_item.gd" id="1_item"]
 [ext_resource type="Texture2D" uid="uid://dv5bltm036cd8" path="res://assets/puchoasset.png" id="2_tex"]
 [ext_resource type="Script" uid="uid://chu4bvqgwxuts" path="res://addons/escoria-core/game/core-scripts/esc_interaction_location.gd" id="3_inter"]
+[ext_resource type="Texture2D" uid="uid://caer5s724xacm" path="res://assets_making - pepo/cigarro_item.png" id="3_vncg4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_col"]
 size = Vector2(194, 145)
@@ -22,15 +23,15 @@ inventory_texture_hovered = ExtResource("2_tex")
 metadata/_custom_type_script = "uid://dshelmw7y44qg"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=496367339]
-position = Vector2(2, -40)
-scale = Vector2(0.1652778, 0.12088983)
-texture = ExtResource("2_tex")
+position = Vector2(16.500008, -44)
+scale = Vector2(0.045249995, 0.039499998)
+texture = ExtResource("3_vncg4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2079263836]
 position = Vector2(9, -41)
 shape = SubResource("RectangleShape2D_col")
 
-[node name="ESCInteractionLocation" type="Marker2D" parent="."]
+[node name="ESCInteractionLocation" type="Marker2D" parent="." unique_id=1033835475]
 position = Vector2(0, 10)
 script = ExtResource("3_inter")
 metadata/_custom_type_script = "uid://chu4bvqgwxuts"

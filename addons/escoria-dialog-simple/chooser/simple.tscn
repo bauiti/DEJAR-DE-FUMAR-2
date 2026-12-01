@@ -89,7 +89,7 @@ bbcode_enabled = true
 fit_content = true
 scroll_active = false
 
-[node name="Saltar" type="Button" parent="."]
+[node name="Saltar" type="Button" parent="." unique_id=748504710]
 visible = false
 layout_mode = 1
 anchors_preset = -1
