@@ -40,28 +40,32 @@
 										say("pibes_plaza", "...Trato hecho. Ahí lo tenés, levantalo del piso.")
 									else:
 										say("pibes_plaza", "No tenés nada, pedazo de rasca. Volá de acá.")
+										play_snd("res://audio/sensei.mp3", "_music")
 									done
-									play_snd("res://audio/sensei.mp3", "_music")
+									
 
 								- "> irse"
 									say("mike", "Nos re vimo", "salida_todo")
-									done
 									play_snd("res://audio/sensei.mp3", "_music")
+									done
+									
 						- "> irse"
 							say("mike", "Nos re vimo", "salida_todo")
-							done
 							play_snd("res://audio/sensei.mp3", "_music")
+							done
+							
 				- "> irse"
 					say("mike", "Nos re vimo", "salida_todo")
-					done
 					play_snd("res://audio/sensei.mp3", "_music")
+					done
+					
 					
 
 		- "> irse"
 			say("mike", "Nos re vimo", "salida_todo")
 			play_snd("res://audio/sensei.mp3", "_music")
 			done
-			play_snd("res://audio/sensei.mp3", "_music")
+	
 
 	# Con el pucho en el piso Mike festeja, una sola vez y en un globo aparte
 	if cigarro_dropeado and not mike_festejo:

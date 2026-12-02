@@ -28,9 +28,12 @@
 							vape_liberado = true
 							custom("vape3000", "DropFX", "dropear")
 							say("profe_escuela", "Ahí tenés tu máquina de tumores. Agarrala antes de que me arrepienta.")
+							play_snd("res://audio/escuela.wav", "_music")
 							done
 						else:
 							say("profe_escuela", "Si me traés algo para jugar en casa de verdad, capaz lo hablamos.")
+							play_snd("res://audio/escuela.wav", "_music")
+							
 
 				- "> ¿Qué esta haciendo fuera del horario escolar aca escondido?"
 					say("mike", "¿Qué esta haciendo fuera del horario escolar aca escondido?" , "MP_RESPUESTA1.2")
@@ -38,16 +41,19 @@
 					say("mike", "*(era mucho mas gordo de lo que me acordaba)*, Tremendo como el cole banca estas cosas.")
 
 				- "> irse"
-					say("mike", "Se me cuidan", "SALIDA_TODO")
+					say("mike", "Se me cuidan", "salida_todo")
+					play_snd("res://audio/escuela.wav", "_music")
 					done
 
 		- "> ¿Tenés un pucho?"
 			say("mike", "¿Tenés un pucho?")
 			say("profe_escuela", "Yo no fumo, pibe. Lo mío es otra cosa...")
+			play_snd("res://audio/escuela.wav", "_music")
 			done
 
 		- "> irse"
-			say("mike", "Se me cuidan", "SALIDA_TODO")
+			say("mike", "Se me cuidan", "salida_todo")
+			play_snd("res://audio/escuela.wav", "_music")
 			done
 
 :use gaming

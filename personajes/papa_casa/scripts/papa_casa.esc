@@ -7,6 +7,7 @@
 	global papa_dormido = false
 
 	if papa_dormido:
+		
 		say("mike", "Está fundido. Mejor no lo despierto.")
 		
 	else:
@@ -29,9 +30,9 @@
 						stop_snd(_ambient)
 						say("papa_casa", "Hoy a la las 3 de la madrugada estuve tirando todas esas cosas de POBRE que coleccionabamos juntos, me lo aconsejo mi guru. ¿Sabias que el a los 3 años con el trading ese se compro su primer corsa? Volviendo, todavia tengo cosas encima. Las voy a tirar cuando termine esta serie.... 405... 302... ", "PA_respuesta1.2")
 						play_snd("res://audio/casa1Ambience.mp3", "_ambient")
-						done
-						play_snd("res://audio/casa1Ambience.mp3", "_ambient")
 						play_snd("res://audio/ronnie.mp3", "_music")
+						done
+						
 
 					- "> Viejo, ¿qué son todos estos tachos?"
 						say("mike", "Viejo, ¿qué son todos estos tachos?" , "MPA_RESPUESTA1.3")
@@ -41,13 +42,14 @@
 						say("mike", "Por lo que vi, la mayoría se toma con prescripción médica, es una locura que tengas todo esto acá. Cada vez que mamá se tomaba una 'Papa' para dormir porque estaba estresada hacías un escándalo", "MPA_RESPUESTA1.4")
 						stop_snd(_ambient)
 						say("papa_casa", "Tu mamá solo toma farmacos porque es debil de mente. Esas cosas no te ponen como un maldito toro... 399...381", "PA_respuesta1.4")
-						done
 						play_snd("res://audio/casa1Ambience.mp3", "_ambient")
 						play_snd("res://audio/ronnie.mp3", "_music")
-
+						done
+						
 					- "> irse"
-						say("mike", "Se me cuidan")
+						say("mike", "Se me cuidan", "salida_todo")
 						play_snd("res://audio/ronnie.mp3", "_music")
+						play_snd("res://audio/casa1Ambience.mp3", "_ambient")
 						done
 						
 						
@@ -61,15 +63,17 @@
 				say("mike", "Por lo que vi, la mayoría se toma con prescripción médica, es una locura que tengas todo esto acá. Cada vez que mamá se tomaba una 'Papa' para dormir porque estaba estresada hacías un escándalo" , "MPA_RESPUESTA1.5")
 				stop_snd(_ambient)
 				say("papa_casa", "Tu mamá solo toma farmacos porque es debil de mente. Esas cosas no te ponen como un maldito toro... 399...381", "PA_respuesta1.4")
-				done
 				play_snd("res://audio/ronnie.mp3", "_music")
 				play_snd("res://audio/casa1Ambience.mp3", "_ambient")
+				done
+				
 
 			- "> irse"
-				say("mike", "Se me cuidan")
-				done
+				say("mike", "Se me cuidan", "salida_todo")
 				play_snd("res://audio/ronnie.mp3", "_music")
 				play_snd("res://audio/casa1Ambience.mp3", "_ambient")
+				done
+				
 
 		# Después de la primera charla, se le cae un tacho de proteína
 		if not papa_hablado:

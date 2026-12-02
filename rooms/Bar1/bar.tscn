@@ -107,7 +107,7 @@ inventory_texture_hovered = ExtResource("12_mp54v")
 metadata/_custom_type_script = "uid://dshelmw7y44qg"
 
 [node name="Sprite2D" type="Sprite2D" parent="ESCItem" unique_id=1210063163]
-z_index = 500
+z_index = 980
 z_as_relative = false
 position = Vector2(962, 538)
 scale = Vector2(0.48150003, 0.47644445)

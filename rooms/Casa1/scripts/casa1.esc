@@ -9,6 +9,7 @@
 	global papa_dormido = false
 	global consola_agarrada = false
 	
+	
 	play_snd("res://audio/ronnie.mp3", "_music")
 	play_snd("res://audio/casa1Ambience.mp3", "_ambient")
 
@@ -25,4 +26,6 @@
 		set_active("consola", false)
 
 	if papa_dormido:
+		stop_snd(_ambient)
+		play_snd("res://audio/ronquidos.mp3", "_ambient")
 		custom("papa_casa", "Dormido", "dormir_instantaneo")

@@ -78,7 +78,7 @@ text = "Here be some text"
 fit_content = true
 scroll_active = false
 
-[node name="Saltar" type="Button" parent="."]
+[node name="Saltar" type="Button" parent="." unique_id=791639667]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5

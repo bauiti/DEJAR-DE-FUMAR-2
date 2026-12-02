@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b86stkosbu328"
+path="res://.godot/imported/V_RESPUESTA1.0.mp3-98fde6a99ab6f1e555ca41859091bda7.mp3str"
+
+[deps]
+
+source_file="res://assets_making - pepo/plaza/dialogos/V_RESPUESTA1.0.mp3"
+dest_files=["res://.godot/imported/V_RESPUESTA1.0.mp3-98fde6a99ab6f1e555ca41859091bda7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
